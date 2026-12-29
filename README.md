@@ -69,7 +69,10 @@ For Spanish, use this entry in both files:
 claude plugin validate claude-code
 claude plugin test claude-code
 npm install && npm run typecheck && npm test
+npm run compile
 ```
+
+Run `npm run compile` after changing `opencode/tui.tsx` and commit the resulting `tui.js`: opencode loads that one.
 
 To try local changes: `claude --plugin-dir ./claude-code`, or the folder's absolute path as the `plugin` entry in opencode.
 
