@@ -1,5 +1,7 @@
 # plan-lateral
 
+![Illustration of plan-lateral in Spanish: the chat on the left; on the right, the plan with a comment being typed under one line and "Start the plan" at the end](assets/linkedin.png)
+
 A side panel for the plan, for **Claude Code** and **opencode**. Ask for a plan and it opens beside the chat instead of inside it. Comment on any line, even while the agent is working: each comment reaches it at once and it corrects only that line. When the plan is right, start it from the panel.
 
 - One plan per session: sessions never overwrite each other's.
