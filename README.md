@@ -36,13 +36,11 @@ Some Claude Code versions have a plan sidebar of their own. With both on, a plan
 
 ## opencode
 
-Add the plugin to **both** files in `~/.config/opencode/`: `opencode.json` loads the tools the agent writes the plan with, `tui.json` loads the sidebar.
-
-```json
-{
-  "plugin": ["opencode-plan-lateral@git+https://github.com/D4rkDr4gon/plan-lateral.git"]
-}
 ```
+opencode plugin -g opencode-plan-lateral@D4rkDr4gon/plan-lateral
+```
+
+That adds the plugin to `opencode.json` (the tools the agent writes the plan with) and to `tui.json` (the sidebar), both in `~/.config/opencode/`; it needs to be in both. Keep that short form: with a `git+https://` address opencode loads the tools but not the sidebar.
 
 Restart opencode. Comments sent while the agent works join the running turn at its next step. The first start after adding a plugin can take a couple of minutes while opencode downloads its dependencies. It needs opencode 1.18 or later (1.x).
 
@@ -55,11 +53,11 @@ Restart opencode. Comments sent while the agent works join the running turn at i
 
 opencode shows its sidebar on wide terminals. Starting the plan from the read-only `plan` agent switches that message to `build`. Plans are kept in `~/.local/state/opencode-plan-lateral/`; the agent writes them with the plugin's own tools and never touches your project to do so. With a remote server (`opencode attach`), the sidebar cannot see the plan, because it reads the file on its own machine.
 
-For Spanish, use this entry in both files:
+For Spanish, change the entry in both files to:
 
 ```json
 {
-  "plugin": [["opencode-plan-lateral@git+https://github.com/D4rkDr4gon/plan-lateral.git", { "language": "es" }]]
+  "plugin": [["opencode-plan-lateral@D4rkDr4gon/plan-lateral", { "language": "es" }]]
 }
 ```
 
