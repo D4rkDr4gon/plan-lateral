@@ -1,0 +1,20 @@
+{
+  "name": "plan-lateral",
+  "version": "0.5.0",
+  "description": "A side panel for the plan: comment on any line while Claude works, then start it from the panel",
+  "author": { "name": "D4rkDr4gon", "url": "https://github.com/D4rkDr4gon" },
+  "homepage": "https://github.com/D4rkDr4gon/plan-lateral",
+  "repository": "https://github.com/D4rkDr4gon/plan-lateral",
+  "license": "MIT",
+  "keywords": ["plan", "panel", "sidebar", "comments"],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Language",
+      "description": "Language of the panel and of the messages it sends: en (English) or es (Spanish)",
+      "options": ["en", "es"],
+      "default": "en"
+    }
+  }
+}

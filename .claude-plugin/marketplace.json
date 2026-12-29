@@ -1,0 +1,11 @@
+{
+  "name": "plan-lateral",
+  "owner": { "name": "D4rkDr4gon" },
+  "plugins": [
+    {
+      "name": "plan-lateral",
+      "source": "./claude-code",
+      "description": "A side panel for the plan: comment on any line while Claude works, then start it from the panel"
+    }
+  ]
+}
