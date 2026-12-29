@@ -1,6 +1,6 @@
 {
   "name": "opencode-plan-lateral",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A sidebar plan for opencode: comment on any line while the agent works, then start it from the sidebar",
   "keywords": [
     "opencode",
@@ -35,6 +35,7 @@
     "typecheck": "tsc -p opencode"
   },
   "devDependencies": {
+    "@opencode-ai/plugin": "1.18.35",
     "@opentui/core": "0.4.5",
     "@opentui/keymap": "0.4.5",
     "@opentui/solid": "0.4.5",
@@ -43,6 +44,6 @@
     "typescript": "5.9.3"
   },
   "dependencies": {
-    "@opencode-ai/plugin": "^1.18.0"
+    "zod": "4.1.8"
   }
 }

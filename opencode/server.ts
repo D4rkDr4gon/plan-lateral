@@ -1,8 +1,11 @@
 // Server half: the tools the agent writes the plan with, and the instruction to use them.
 import type { Plugin, PluginModule } from "@opencode-ai/plugin"
-import { tool } from "@opencode-ai/plugin"
+import { z } from "zod"
 import { clearPlan, editPlan, readPlan, writePlan } from "./plan.ts"
 import { textFor } from "./text.ts"
+
+// What `tool` from "@opencode-ai/plugin" does; importing it would install that whole package.
+const tool = ((input) => input) as typeof import("@opencode-ai/plugin").tool
 
 const server: Plugin = async ({ client }, options) => {
   const text = textFor(options)
@@ -31,7 +34,7 @@ const server: Plugin = async ({ client }, options) => {
       plan_panel_write: tool({
         description:
           "Write the work plan shown in the user's sidebar, replacing the one there. Only for a new plan; use plan_panel_edit for corrections.",
-        args: { content: tool.schema.string().describe("The whole plan: a title line and short Markdown lines, no tables") },
+        args: { content: z.string().describe("The whole plan: a title line and short Markdown lines, no tables") },
         async execute({ content }, { sessionID }) {
           writePlan(sessionID, content)
           return "The plan is in the sidebar."
@@ -40,8 +43,8 @@ const server: Plugin = async ({ client }, options) => {
       plan_panel_edit: tool({
         description: "Correct lines of the plan in the user's sidebar by replacing text that occurs exactly once in it.",
         args: {
-          oldText: tool.schema.string().describe("Exact text to replace"),
-          newText: tool.schema.string().describe("Text to put in its place"),
+          oldText: z.string().describe("Exact text to replace"),
+          newText: z.string().describe("Text to put in its place"),
         },
         async execute({ oldText, newText }, { sessionID }) {
           const body = editPlan(readPlan(sessionID), oldText, newText)
